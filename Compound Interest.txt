@@ -1,0 +1,31 @@
+import streamlit as st
+
+# Title
+st.title("💰 Compound Interest Calculator")
+
+# Description
+st.write("Calculate the final amount and compound interest.")
+
+# User Inputs
+p = st.number_input("Enter the Principal Amount (INR)", min_value=0.0, value=10000.0)
+
+r = st.number_input("Enter the Annual Interest Rate (%)", min_value=0.0, value=8.0)
+
+t = st.number_input("Enter the Number of Years", min_value=0.0, value=5.0)
+
+n = st.number_input(
+    "Number of times interest is compounded per year",
+    min_value=1,
+    value=12,
+    step=1
+)
+
+# Button
+if st.button("Calculate"):
+    a = p * (1 + (r / (100 * n))) ** (n * t)
+    ci = a - p
+
+    st.success("Calculation Complete!")
+
+    st.write(f"### Total Amount: ₹ {a:.2f}")
+    st.write(f"### Compound Interest: ₹ {ci:.2f}")
